@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Sidra Swap Demo</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:#fff;
+border-radius:25px;
+padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:42px;
+height:42px;
+border-radius:50%;
+}
+
+.logo h2{
+font-size:20px;
+color:#ff6a00;
+}
+
+.connect-btn{
+background:#ff6a00;
+border:none;
+padding:12px 18px;
+color:#fff;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+}
+
+.warning{
+background:#fff3cd;
+border:1px solid #ffe69c;
+padding:12px;
+border-radius:12px;
+font-size:14px;
+color:#856404;
+margin-bottom:18px;
+line-height:1.5;
+}
+
+.swap-box{
+background:linear-gradient(to bottom,#fff,#fff0e6);
+padding:20px;
+border-radius:22px;
+}
+
+.swap-title{
+font-size:36px;
+margin-bottom:5px;
+}
+
+.swap-sub{
+color:#888;
+margin-bottom:20px;
+}
+
+.token-box{
+background:#fff;
+padding:18px;
+border-radius:18px;
+margin-bottom:15px;
+box-shadow:0 3px 12px rgba(0,0,0,0.05);
+}
+
+.label{
+font-size:13px;
+color:#999;
+margin-bottom:12px;
+}
+
+.input-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.input-row input{
+border:none;
+outline:none;
+font-size:30px;
+width:140px;
+background:transparent;
+}
+
+.select{
+background:#f7f7f7;
+padding:12px 16px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+min-width:90px;
+text-align:center;
+}
+
+.swap-icon{
+width:65px;
+height:65px;
+background:#fff;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:10px auto;
+font-size:30px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.value-box{
+text-align:center;
+margin-bottom:15px;
+color:#666;
+font-size:15px;
+}
+
+.main-btn{
+width:100%;
+background:#ff6a00;
+border:none;
+padding:18px;
+border-radius:18px;
+font-size:20px;
+font-weight:bold;
+color:#fff;
+cursor:pointer;
+}
+
+.fake-alert{
+margin-top:20px;
+background:#ffe6e6;
+padding:15px;
+border-radius:15px;
+color:#b30000;
+line-height:1.6;
+font-size:14px;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+color:#777;
+font-size:13px;
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.modal-content{
+background:#fff;
+width:100%;
+max-width:400px;
+border-radius:25px;
+padding:20px;
+max-height:80vh;
+overflow:auto;
+}
+
+.modal-content h2{
+margin-bottom:18px;
+}
+
+.token{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+border-bottom:1px solid #eee;
+cursor:pointer;
+}
+
+.token:hover{
+background:#fafafa;
+}
+
+.token-left{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.token-left img{
+width:42px;
+height:42px;
+border-radius:50%;
+}
+
+.token-name{
+font-weight:bold;
+}
+
+.token-price{
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="logo">
+<img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png">
+<h2>SIDRA SWAP</h2>
+</div>
+
+<button class="connect-btn" onclick="showWarning()">
+Connect
+</button>
+
+</div>
+
+<div class="warning">
+⚠ Wannan DEMO ne kawai domin wayar da kai.  
+Ba real wallet connection bane.
+</div>
+
+<div class="swap-box">
+
+<h1 class="swap-title">Swap</h1>
+<p class="swap-sub">Trade tokens instantly</p>
+
+<!-- PAY -->
+
+<div class="token-box">
+
+<div class="label">YOU PAY</div>
+
+<div class="input-row">
+
+<input
+type="number"
+id="payAmount"
+placeholder="0"
+oninput="calculateSwap()">
+
+<div class="select" onclick="openModal('payToken')">
+<span id="payToken">SDA</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="swap-icon">
+⇅
+</div>
+
+<!-- RECEIVE -->
+
+<div class="token-box">
+
+<div class="label">YOU RECEIVE</div>
+
+<div class="input-row">
+
+<input
+type="number"
+id="receiveAmount"
+placeholder="0"
+readonly>
+
+<div class="select" onclick="openModal('receiveToken')">
+<span id="receiveToken">PI</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="value-box" id="swapValue">
+≈ $0.00 USD
+</div>
+
+<button class="main-btn" onclick="showWarning()">
+Connect Wallet
+</button>
+
+<div class="fake-alert">
+
+❌ Fake swap websites suna iya sace:
+<br><br>
+
+• Seed Phrase  
+• Private Key  
+• Wallet Access  
+• Tokens  
+
+<br><br>
+
+✔ Ka tabbata kana amfani da official website kawai.
+
+</div>
+
+</div>
+
+<div class="footer">
+Powered by Security Awareness Demo
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="tokenModal">
+
+<div class="modal-content">
+
+<h2>Select Token</h2>
+
+<!-- SDA -->
+
+<div class="token" onclick="selectToken('SDA')">
+
+<div class="token-left">
+
+<img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png">
+
+<div>
+<div class="token-name">SDA</div>
+<small>Sidra Digital Asset</small>
+</div>
+
+</div>
+
+<div class="token-price">$15.81</div>
+
+</div>
+
+<!-- PI -->
+
+<div class="token" onclick="selectToken('PI')">
+
+<div class="token-left">
+
+<img src="https://cryptologos.cc/logos/polygon-matic-logo.png">
+
+<div>
+<div class="token-name">PI</div>
+<small>Pi Network</small>
+</div>
+
+</div>
+
+<div class="token-price">$0.15</div>
+
+</div>
+
+<!-- BTC -->
+
+<div class="token" onclick="selectToken('BTC')">
+
+<div class="token-left">
+
+<img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png">
+
+<div>
+<div class="token-name">BTC</div>
+<small>Bitcoin</small>
+</div>
+
+</div>
+
+<div class="token-price">$76,490</div>
+
+</div>
+
+<!-- USDT -->
+
+<div class="token" onclick="selectToken('USDT')">
+
+<div class="token-left">
+
+<img src="https://cryptologos.cc/logos/tether-usdt-logo.png">
+
+<div>
+<div class="token-name">USDT</div>
+<small>Tether USD</small>
+</div>
+
+</div>
+
+<div class="token-price">$1.00</div>
+
+</div>
+
+<!-- BNB -->
+
+<div class="token" onclick="selectToken('BNB')">
+
+<div class="token-left">
+
+<img src="https://cryptologos.cc/logos/bnb-bnb-logo.png">
+
+<div>
+<div class="token-name">BNB</div>
+<small>Binance Coin</small>
+</div>
+
+</div>
+
+<div class="token-price">$655.38</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentTarget = "";
+
+const prices = {
+
+SDA:15.81,
+PI:0.15,
+BTC:76490,
+USDT:1,
+BNB:655.38
+
+};
+
+function openModal(target){
+
+currentTarget = target;
+
+document.getElementById("tokenModal").style.display = "flex";
+
+}
+
+function selectToken(token){
+
+document.getElementById(currentTarget).innerText = token;
+
+document.getElementById("tokenModal").style.display = "none";
+
+calculateSwap();
+
+}
+
+function calculateSwap(){
+
+let amount =
+parseFloat(document.getElementById("payAmount").value);
+
+if(isNaN(amount) || amount <= 0){
+
+document.getElementById("receiveAmount").value = "";
+
+document.getElementById("swapValue").innerHTML =
+"≈ $0.00 USD";
+
+return;
+
+}
+
+let payToken =
+document.getElementById("payToken").innerText;
+
+let receiveToken =
+document.getElementById("receiveToken").innerText;
+
+let payPrice = prices[payToken];
+let receivePrice = prices[receiveToken];
+
+let usdValue = amount * payPrice;
+
+let receiveValue = usdValue / receivePrice;
+
+document.getElementById("receiveAmount").value =
+receiveValue.toFixed(6);
+
+document.getElementById("swapValue").innerHTML =
+`
+≈ $${usdValue.toFixed(2)} USD
+`;
+
+}
+
+function showWarning(){
+
+alert(
+
+"⚠ WARNING ⚠\n\n" +
+
+"Wannan demo ne kawai.\n\n" +
+
+"Yawancin fake swap websites suna amfani da irin wannan design domin su sace wallet na mutane.\n\n" +
+
+"Kada ka saka seed phrase ko private key dinka."
+
+);
+
+}
+
+window.onclick = function(e){
+
+let modal =
+document.getElementById("tokenModal");
+
+if(e.target == modal){
+
+modal.style.display = "none";
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
